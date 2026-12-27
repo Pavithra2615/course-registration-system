@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | LearnHub</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #10152f, #25205a);
+            color: white;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: #a78bfa;
+        }
+
+        nav a {
+            color: #ddd6fe;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        .container {
+            min-height: 85vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            gap: 60px;
+        }
+
+        .intro {
+            max-width: 420px;
+        }
+
+        .tag {
+            color: #c4b5fd;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .intro h1 {
+            font-size: 44px;
+            line-height: 1.2;
+            margin: 20px 0;
+        }
+
+        .intro h1 span {
+            color: #a78bfa;
+        }
+
+        .intro p {
+            color: #cbd5e1;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .form-card {
+            width: 100%;
+            max-width: 430px;
+            padding: 38px;
+            border-radius: 22px;
+            background: rgba(255,255,255,0.09);
+            border: 1px solid rgba(255,255,255,0.18);
+            box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+            backdrop-filter: blur(15px);
+        }
+
+        .form-card h2 {
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #cbd5e1;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+            color: #e2e8f0;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 22px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            background: rgba(15,23,42,0.7);
+            color: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #a78bfa;
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+        }
+
+        select option {
+            background: #25205a;
+            color: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #8b5cf6, #6366f1);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(139,92,246,0.35);
+        }
+
+        .note {
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        /* Success Screen */
+
+        #successMessage {
+            display: none;
+            text-align: center;
+        }
+
+        .success-icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        #successMessage h2 {
+            color: #86efac;
+        }
+
+        .success-details {
+            background: rgba(255,255,255,0.08);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: left;
+            margin: 25px 0;
+        }
+
+        .success-details h3 {
+            color: #c4b5fd;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .success-details p {
+            margin-bottom: 14px;
+            font-size: 14px;
+            color: #cbd5e1;
+            overflow-wrap: anywhere;
+        }
+
+        .success-details strong {
+            color: white;
+        }
+
+        .home-btn {
+            display: block;
+            padding: 14px;
+            background: #8b5cf6;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .home-btn:hover {
+            background: #6d4bd1;
+        }
+
+        @media(max-width: 850px) {
+            .container {
+                flex-direction: column;
+                gap: 35px;
+            }
+
+            .intro {
+                text-align: center;
+            }
+
+            .intro h1 {
+                font-size: 36px;
+            }
+        }
+
+        @media(max-width: 500px) {
+            nav {
+                padding: 18px 5%;
+            }
+
+            nav a {
+                margin-left: 8px;
+                font-size: 11px;
+            }
+
+            .form-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">LearnHub.</div>
+
+        <div>
+            <a href="index.html">Home</a>
+            <a href="avail.html">Courses</a>
+            <a href="enrolled.html">Students</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="intro">
+            <div class="tag">YOUR LEARNING JOURNEY STARTS HERE</div>
+
+            <h1>
+                Invest in your future.
+                <span>Learn something great.</span>
+            </h1>
+
+            <p>
+                Explore exciting courses, build valuable skills
+                and take the next step towards your dream career.
+                Register today and start learning!
+            </p>
+        </div>
+
+        <div class="form-card">
+
+            <!-- Registration Form -->
+
+            <div id="formSection">
+
+                <h2>Join a Course ✨</h2>
+
+                <p class="subtitle">
+                    Fill in your details to register.
+                </p>
+
+                <form id="registrationForm">
+
+                    <label for="name">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                    <label for="mailid">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="mailid"
+                        name="mailid"
+                        placeholder="Enter your email address"
+                        required
+                    >
+
+                    <label for="course">Choose Your Course</label>
+
+                    <select id="course" name="coursename" required>
+
+                        <option value="" disabled selected>
+                            Select a course
+                        </option>
+
+                        <option value="Java Essentials">
+                            Java Essentials
+                        </option>
+
+                        <option value="python">
+                            Python
+                        </option>
+
+                        <option value="spring boot">
+                            Spring Boot
+                        </option>
+
+                    </select>
+
+                    <button type="submit" id="submitBtn">
+                        Register Now →
+                    </button>
+
+                </form>
+
+                <p class="note">
+                    Start learning today. Build your tomorrow.
+                </p>
+
+            </div>
+
+            <!-- Registration Success Screen -->
+
+            <div id="successMessage">
+
+                <div class="success-icon">🎉</div>
+
+                <h2>Registration Successful!</h2>
+
+                <p class="subtitle">
+                    Congratulations! Your course registration is complete.
+                </p>
+
+                <div class="success-details">
+
+                    <h3>REGISTRATION DETAILS</h3>
+
+                    <p>
+                        Student:
+                        <strong id="successName"></strong>
+                    </p>
+
+                    <p>
+                        Email:
+                        <strong id="successEmail"></strong>
+                    </p>
+
+                    <p>
+                        Course:
+                        <strong id="successCourse"></strong>
+                    </p>
+
+                    <p>
+                        Status:
+                        <strong style="color:#86efac;">Registered ✓</strong>
+                    </p>
+
+                </div>
+
+                <a href="index.html" class="home-btn">
+                    Back to Home →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        document.getElementById("registrationForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const form = this;
+
+            const name = form.elements["name"].value;
+            const mailid = form.elements["mailid"].value;
+            const coursename = form.elements["coursename"].value;
+
+            const formData = new URLSearchParams();
+
+            formData.append("name", name);
+            formData.append("mailid", mailid);
+            formData.append("coursename", coursename);
+
+            const submitBtn = document.getElementById("submitBtn");
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Registering...";
+
+            fetch("http://localhost:8080/registred", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: formData
+            })
+
+            .then(response => {
+
+                if (!response.ok) {
+                    throw new Error("Registration failed");
+                }
+
+                return response.text();
+
+            })
+
+            .then(message => {
+
+                console.log(message);
+
+                document.getElementById("successName").textContent = name;
+
+                document.getElementById("successEmail").textContent = mailid;
+
+                document.getElementById("successCourse").textContent = coursename;
+
+                document.getElementById("formSection").style.display = "none";
+
+                document.getElementById("successMessage").style.display = "block";
+
+            })
+
+            .catch(error => {
+
+                console.error("Registration Error:", error);
+
+                alert("Registration failed. Please check your backend connection.");
+
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Register Now →";
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
